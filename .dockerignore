@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+chroma_store/
+data/
+logs/
+tests/
+.git/
+*.md

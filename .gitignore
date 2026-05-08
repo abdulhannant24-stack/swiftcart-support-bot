@@ -1,0 +1,39 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment variables — NEVER commit this
+.env
+
+# ChromaDB vector store — large, regenerable
+chroma_store/
+
+# SQLite database — unused runtime artifact
+data/
+
+# Logs — generated at runtime
+logs/
+
+# Evaluation outputs — generated at runtime
+evaluation/results.json
+evaluation/report.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Docker
+*.log

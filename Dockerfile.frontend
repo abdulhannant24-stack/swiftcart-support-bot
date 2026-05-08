@@ -1,0 +1,28 @@
+# Use official Python 3.11 slim image
+FROM python:3.11-slim
+
+# Set working directory inside the container
+WORKDIR /app
+
+# Copy requirements first
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install Phase 2 dependencies
+RUN pip install --no-cache-dir psycopg2-binary asyncpg supabase
+
+# Copy the entire project into the container
+COPY . .
+
+# Expose the Streamlit port
+EXPOSE 8501
+
+# Streamlit needs this to run headlessly in a container
+ENV STREAMLIT_SERVER_HEADLESS=true
+ENV STREAMLIT_SERVER_PORT=8501
+ENV STREAMLIT_SERVER_ADDRESS=0.0.0.0
+
+# Start Streamlit
+CMD ["streamlit", "run", "app/frontend.py"]
